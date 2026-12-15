@@ -95,7 +95,7 @@ summary(fit_timev)
 
 # --------------------------------------------------------------
 # Section Examples - Simulation study: "step" method simulation
-# Output: Table 2, Table 3
+# Output: Table 3, Table 4
 # --------------------------------------------------------------
 
 # Simulation settings
@@ -291,7 +291,7 @@ simulation_results <- do.call(
 
 parallel::stopCluster(cl)
 
-# Table 2: Segment selection
+# Table 3: Segment selection
 
 K_frequency <- as.numeric(
   table(
@@ -302,16 +302,16 @@ K_frequency <- as.numeric(
   )
 )
 
-table2 <- data.frame(
+table3 <- data.frame(
   `Number of segments` = as.character(2:max_K_sim),
   Frequency = K_frequency,
   Percent = sprintf("%.1f%%", 100 * K_frequency / B),
   check.names = FALSE
 )
 
-write.csv(table2, "results/table2.csv", row.names = FALSE)
+write.csv(table3, "results/table3.csv", row.names = FALSE)
 
-# Table 3: Estimation performance among K = 2 replicates
+# Table 4: Estimation performance among K = 2 replicates
 
 correct_model <- simulation_results[
   simulation_results$K_hat == 2 &
@@ -338,7 +338,7 @@ summarize_estimate <- function(x, true_value) {
   )
 }
 
-table3 <- rbind(
+table4 <- rbind(
   `Selected split point` =
     summarize_estimate(
       correct_model$tau_hat,
@@ -358,23 +358,23 @@ table3 <- rbind(
     )
 )
 
-table3 <- data.frame(
-  Parameter = rownames(table3),
-  round(table3, 3),
+table4 <- data.frame(
+  Parameter = rownames(table4),
+  round(table4, 3),
   row.names = NULL,
   check.names = FALSE
 )
 
-write.csv(table3, "results/table3.csv", row.names = FALSE)
+write.csv(table4, "results/table4.csv", row.names = FALSE)
 
 # Paper outputs only
 
-table2
 table3
+table4
 
 # --------------------------------------------------------------
 # Section Examples - Simulation study: "timev" method simulation
-# Output: Table 4, Table 5
+# Output: Table 5, Table 6
 # --------------------------------------------------------------
 
 
@@ -612,7 +612,7 @@ timev_simulation_results <- do.call(
 parallel::stopCluster(cl)
 
 
-# Table 4: Function selection
+# Table 5: Function selection
 
 candidate_names <- c(
   "base",
@@ -641,16 +641,16 @@ function_frequency <- as.numeric(
   )
 )
 
-table4 <- data.frame(
+table5 <- data.frame(
   `Time function` = candidate_labels,
   Frequency = function_frequency,
   Percent = sprintf("%.1f%%", 100 * function_frequency / B),
   check.names = FALSE
 )
 
-write.csv(table4, "results/table4.csv", row.names = FALSE)
+write.csv(table5, "results/table5.csv", row.names = FALSE)
 
-# Table 5: Estimation performance
+# Table 6: Estimation performance
 
 # Evaluate beta1 and gamma only among replicates selecting the true log function
 results_log <- subset(
@@ -682,7 +682,7 @@ summarize_estimate <- function(x, true_value) {
   )
 }
 
-table5 <- rbind(
+table6 <- rbind(
   `beta1` =
     summarize_estimate(
       results_log$beta1_hat,
@@ -714,19 +714,19 @@ table5 <- rbind(
     )
 )
 
-table5 <- data.frame(
-  Parameter = rownames(table5),
-  round(table5, 3),
+table6 <- data.frame(
+  Parameter = rownames(table6),
+  round(table6, 3),
   row.names = NULL,
   check.names = FALSE
 )
 
-write.csv(table5, "results/table5.csv", row.names = FALSE)
+write.csv(table6, "results/table6.csv", row.names = FALSE)
 
 # Paper outputs only
 
-table4
 table5
+table6
 
 # --------------------------------------------------------------
 # Session information
