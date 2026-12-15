@@ -71,10 +71,10 @@ The following CSV files are generated in the `results/` directory.
 
 | File | Description |
 |---|---|
-| `table2.csv` | Segment selection in the stepwise approach |
-| `table3.csv` | Estimation performance of the stepwise approach |
-| `table4.csv` | Time-function selection in the time-varying coefficient approach |
-| `table5.csv` | Estimation performance of the time-varying coefficient approach |
+| `table3.csv` | Segment selection in the stepwise approach |
+| `table4.csv` | Estimation performance of the stepwise approach |
+| `table5.csv` | Time-function selection in the time-varying coefficient approach |
+| `table6.csv` | Estimation performance of the time-varying coefficient approach |
 
 The real-data analysis results and session information are displayed in the R console.
 
